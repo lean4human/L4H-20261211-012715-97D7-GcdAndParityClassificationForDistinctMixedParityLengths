@@ -24,6 +24,30 @@
           "value": "问题 29 询问每个谱等式在哪些长度三元组上成立。对于互异且奇偶混合的长度，上述检验给出了重特征值的完整列表，并提供了每个等式的算术判据。\n\n奇异判据给出二重特征值的两种来源，分别对应有两条或三条路径奇异。三条路径都奇异时，奇偶混合迫使角度的分子为偶数。对于给定的一对路径，既约分母须整除这两条路径的长度及第三条路径的长度减一，由此得到该对的最大公因数与符号检验。奇异路径唯一确定所属列表，对偶数和奇数分子计数便得到各列表的项数公式。"
         }
       },
+      "review": {
+        "boundary_cases": "$d=1$ and $g=1$ give empty index ranges. The pair angles allow nonreduced fractions and exclude $k=0,g$. All cosine arguments in the lists lie strictly between zero and $\\pi$. Equal lengths, minimum length one and same-parity triples are outside the theorem.",
+        "correspondence": {
+          "conclusion": "$d$ is odd and $\\dim G=2$. The double eigenvalues are the common list $2-2e\\cos(2\\pi j/d)$ for $1\\le j\\le(d-1)/2$, and the three pair lists $2-2e\\cos(k\\pi/g)$ for $1\\le k<g$, $k(u-v)\\equiv0\\bmod2$ and $e=(-1)^{k(w-u)}$. These lists are pairwise disjoint and the other eigenvalues are simple. The common list has $(d-1)/2$ entries and $N_e=(d-1)/2+\\sum_{\\{r,s\\}}n_e(r,s;m)$, where $n_+=\\lfloor(g-1)/2\\rfloor+\\mathbf1_{u,v,w\\text{ all odd}}\\lfloor g/2\\rfloor$ and $n_-=\\mathbf1_{u\\equiv v\\not\\equiv w\\bmod2}\\lfloor g/2\\rfloor$. The maximum is two when $N_e>0$ and one when $N_e=0$. It equals metric dimension precisely when $N_e>0$.",
+          "correspondence": "The hypotheses select precisely the sorted distinct mixed-parity triples with minimum length two. Positive gcd divisors give exact length quotients, and the comparisons of residues of ku, kv, and kw express the signed differences in the source without truncated subtraction. The angles divide in ℝ and lie in (0,π) for the stated inclusive and exclusive ranges, so cosine injectivity lets the four sets represent the lists with their cardinalities. The ranges are empty at d=1 or g=1, and (3,6,9) realizes the nonempty common-divisor list. The disjointness, complete multiplicity classification, pair and total counts, maxima, and metric equality agree with note.tex lines 848–889. The current proof excerpt supports the individual counts and metric dimension directly, and the main-result role fits the theorem.",
+          "definitions": "A simple theta graph $\\Theta_{a,b,c}$ consists of three internally disjoint paths of edge lengths $a,b,c$ with the same two terminals, with precisely the edges along those paths. For adjacency matrix $A$ and diagonal degree matrix $D$, $M_e=D-eA$, with $L=M_1$ and $Q=M_{-1}$. Multiplicity is algebraic eigenvalue multiplicity and $\\operatorname{mm}_X$ is the maximum of it over the spectrum of $X$. The metric dimension $\\dim G$ is the minimum cardinality of a set of vertices whose graph-distance profiles distinguish all vertices. Mixed parity means that an even and an odd length both occur. Write $d=\\gcd(a,b,c)$. For an unordered pair $r,s$ and remaining length $m$, let $g=\\gcd(r,s,m-1)$, $(u,v,w)=(r/g,s/g,(m-1)/g)$. The integer $N_e$ counts the distinct double eigenvalues for sign $e$.",
+          "hypotheses": "$2\\le a<b<c$ and the length parities are not all the same. The sign is $1$ or $-1$.",
+          "reviewer": "site-review-6MWnE4mz4iaDKG_oW3Up4q0NrszSFdZwDN9sAgVJHoM",
+          "scope": "Original curated target direct-2f82613891ff1ea35d4142e4 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "The graph $\\Theta_{a,b,c}$ consists of three paths of edge lengths $a,b,c$ with the same two terminals and disjoint interiors. Its edges are exactly the edges of those paths. For a graph $G$ with adjacency matrix $A$ and diagonal degree matrix $D$, put $M_e=D-eA$ for $e\\in\\{1,-1\\}$. Thus $L=M_1$ is its Laplacian and $Q=M_{-1}$ its signless Laplacian. Multiplicity means algebraic multiplicity, the order of a real root of $\\det(zI-X)$ for the matrix $X$, extended by zero at real numbers outside the spectrum. Write $\\operatorname{mm}_X(G)$ for the largest algebraic eigenvalue multiplicity of the matrix $X$ on $G$. The metric dimension $\\dim G$ is the minimum size of a set of vertices whose shortest-path distances distinguish every pair of vertices.\n\nLet $G=\\Theta_{a,b,c}$ for integers $2\\le a<b<c$ whose parities are not all the same. Put $d=\\gcd(a,b,c)$. Then $d$ is odd and $\\dim G=2$. For each sign $e\\in\\{1,-1\\}$ the complete list of double eigenvalues of $M_e$ is the union of four pairwise disjoint lists.\n\n- The common-divisor list consists of $2-2e\\cos(2\\pi j/d)$ for integers $1\\le j\\le(d-1)/2$. It has $(d-1)/2$ entries.\n- For each unordered pair $\\{r,s\\}\\subset\\{a,b,c\\}$, let $m$ denote the remaining length. Put $g=\\gcd(r,s,m-1)$ and $(u,v,w)=(r/g,s/g,(m-1)/g)$. This pair contributes $2-2e\\cos(k\\pi/g)$ for integers $1\\le k<g$ satisfying $k(u-v)\\equiv0\\pmod2$ and $e=(-1)^{k(w-u)}$.\n\nFor that pair, the numbers of entries for $e=1$ and $e=-1$, respectively, are\n$n_+(r,s;m)=\\lfloor(g-1)/2\\rfloor+\\mathbf{1}_{u,v,w\\text{ all odd}}\\lfloor g/2\\rfloor$\nand $n_-(r,s;m)=\\mathbf{1}_{u\\equiv v\\not\\equiv w\\pmod2}\\lfloor g/2\\rfloor$.\nHere an indicator is one when its subscript condition holds and zero otherwise, and the second indicator tests that $u$ and $v$ have the same parity and $w$ has the opposite parity. Write $n_e=n_+$ for $e=1$ and $n_e=n_-$ for $e=-1$. Every eigenvalue outside the four lists is simple, and the total number of double eigenvalues is $N_e=(d-1)/2+\\sum_{\\{r,s\\}}n_e(r,s;m)$. The maximum multiplicity is two if $N_e>0$ and one if $N_e=0$. Thus $\\operatorname{mm}_{M_e}(G)=\\dim G$ exactly when $N_e>0$."
+        },
+        "dependencies": "The singular multiplicity theorem, the exclusion lemma for distinct lengths, the elementary parity counts in the proof and Knor–Sedlar–Škrekovski's metric-dimension theorem.",
+        "domains": "$a,b,c,r,s,m,d,g,u,v,w,j,k,N_e$ and the summand counts are integers in the stated nonnegative ranges. Eigenvalues, cosine arguments and signs $e\\in\\{1,-1\\}$ are real. Each unordered pair is one of the three pairs of lengths.",
+        "evidence": {
+          "audit_sha256": "0d5490d3187b1d042eb8d77f4c54dc444f61a5b386c6c9144a41aff5e64ef693",
+          "owner_pull_request": 1,
+          "proposal_sha256": "31715e1a8b7c4ccc694fc0e560134e928d498a224717105fb3ab59616ca61ce3"
+        },
+        "nonvacuity": "Section 9 exhibits the mixed-parity distinct triples $(2,3,6)$ and $(2,5,6)$, with $N_+>0$ and $N_->0$ respectively for those two graphs. The first yields $g=2$ for the pair of lengths two and six.",
+        "preparer": "site-publication-06786976e6fbd2c2fc99662fd6a3d3203b22ee18",
+        "reviewer": "site-review-6MWnE4mz4iaDKG_oW3Up4q0NrszSFdZwDN9sAgVJHoM",
+        "source_sha256": "cdb64bb892b4f2b385f0ce19fbb2e8386db90d8e5433092af90c740026191011",
+        "target_digest": "b20f338fadae758d3d9b1655100eec911a44bc8a410541b005f0140bdcb865b0"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "06786976e6fbd2c2fc99662fd6a3d3203b22ee18",
         "sha256": "cdb64bb892b4f2b385f0ce19fbb2e8386db90d8e5433092af90c740026191011"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b20f338fadae758d3d9b1655100eec911a44bc8a410541b005f0140bdcb865b0"
     }
   }
